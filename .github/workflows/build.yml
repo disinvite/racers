@@ -204,7 +204,8 @@ jobs:
     name: Upload artifacts
     needs: [verify]
     runs-on: ubuntu-latest
-    if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository == 'isledecomp/racers' }}
+    # if: ${{ github.event_name == 'push' && github.ref == 'refs/heads/master' && github.repository == 'isledecomp/racers' }}
+    if: ${{ github.event_name == 'push' }}
     permissions:
       contents: write
       pages: write
@@ -229,7 +230,9 @@ jobs:
       run: |
         ./upload.sh \
           build/LEGORacers.exe \
+          build/LEGORacers.pdb \
           build/GolDP.dll \
+          build/GolDP.pdb \
           LEGORACERSPROGRESS* \
           GOLDPPROGRESS*
 
